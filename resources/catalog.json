@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "project": "avenquellis-proof-grader",
   "title": "Avenquellis proof references",
-  "fetchedAt": "2026-12-04T04:08:10.336Z",
-  "attemptedAt": "2026-12-04T04:07:54.926Z",
+  "fetchedAt": "2026-12-05T11:47:24.589Z",
+  "attemptedAt": "2026-12-05T11:47:09.478Z",
   "status": "live",
   "errors": [],
   "excludedSeeds": [],
@@ -31,20 +31,20 @@
         "proof-assistant",
         "theorem-proving"
       ],
-      "stars": 5691,
-      "forks": 780,
-      "pushedAt": "2026-12-03T17:39:08.000Z",
+      "stars": 5693,
+      "forks": 783,
+      "pushedAt": "2026-12-04T18:15:35.000Z",
       "license": "LGPL-2.1",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
       "score": 73.76,
-      "reason": "Formal proof references resource; 5691 GitHub stars."
+      "reason": "Formal proof references resource; 5693 GitHub stars."
     },
     {
       "id": 937280308,
@@ -73,20 +73,20 @@
         "theorem-proving",
         "verified-code"
       ],
-      "stars": 2934,
+      "stars": 2938,
       "forks": 130,
       "pushedAt": "2026-10-22T19:27:09.000Z",
       "license": "MIT",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 71.3,
-      "reason": "Formal proof references resource; 2934 GitHub stars."
+      "score": 71.27,
+      "reason": "Formal proof references resource; 2938 GitHub stars."
     },
     {
       "id": 1176678872,
@@ -113,20 +113,20 @@
         "sparql",
         "theorem-proving"
       ],
-      "stars": 3191,
+      "stars": 3194,
       "forks": 360,
-      "pushedAt": "2026-12-03T17:56:36.000Z",
+      "pushedAt": "2026-12-04T10:46:11.000Z",
       "license": "MIT",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 57.51,
-      "reason": "Formal proof references resource; 3191 GitHub stars."
+      "score": 57.49,
+      "reason": "Formal proof references resource; 3194 GitHub stars."
     },
     {
       "id": 684776900,
@@ -144,20 +144,20 @@
         "proof",
         "theorem-proving"
       ],
-      "stars": 26170,
-      "forks": 845,
-      "pushedAt": "2026-12-02T10:38:29.000Z",
+      "stars": 26200,
+      "forks": 848,
+      "pushedAt": "2026-12-04T11:27:19.000Z",
       "license": "Apache-2.0",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 47.04,
-      "reason": "Formal proof references resource; 26170 GitHub stars."
+      "score": 47.06,
+      "reason": "Formal proof references resource; 26200 GitHub stars."
     },
     {
       "id": 18411972,
@@ -179,20 +179,20 @@
         "theorem-proving",
         "verification"
       ],
-      "stars": 3157,
-      "forks": 269,
-      "pushedAt": "2026-12-04T02:21:19.000Z",
+      "stars": 3159,
+      "forks": 270,
+      "pushedAt": "2026-12-04T10:38:05.000Z",
       "license": "Apache-2.0",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 42.5,
-      "reason": "Formal proof references resource; 3157 GitHub stars."
+      "score": 42.47,
+      "reason": "Formal proof references resource; 3159 GitHub stars."
     },
     {
       "id": 6138801,
@@ -208,20 +208,20 @@
         "sml",
         "theorem-proving"
       ],
-      "stars": 1239,
-      "forks": 117,
-      "pushedAt": "2026-12-04T03:04:48.000Z",
+      "stars": 1241,
+      "forks": 118,
+      "pushedAt": "2026-12-04T18:44:25.000Z",
       "license": "BSD-3-Clause",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 40.47,
-      "reason": "Formal proof references resource; 1239 GitHub stars."
+      "score": 40.45,
+      "reason": "Formal proof references resource; 1241 GitHub stars."
     },
     {
       "id": 689172454,
@@ -237,20 +237,20 @@
         "machine-learning",
         "theorem-proving"
       ],
-      "stars": 1354,
+      "stars": 1353,
       "forks": 130,
       "pushedAt": "2026-11-16T22:56:48.000Z",
       "license": "MIT",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 40.21,
-      "reason": "Formal proof references resource; 1354 GitHub stars."
+      "score": 40.17,
+      "reason": "Formal proof references resource; 1353 GitHub stars."
     },
     {
       "id": 1178494429,
@@ -279,20 +279,20 @@
         "web-security",
         "webapps"
       ],
-      "stars": 1048,
+      "stars": 1052,
       "forks": 84,
-      "pushedAt": "2026-12-03T05:50:05.000Z",
+      "pushedAt": "2026-12-04T13:05:39.000Z",
       "license": "Apache-2.0",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 40.08,
-      "reason": "Formal proof references resource; 1048 GitHub stars."
+      "score": 40.09,
+      "reason": "Formal proof references resource; 1052 GitHub stars."
     },
     {
       "id": 32944298,
@@ -300,20 +300,20 @@
       "url": "https://github.com/Z3Prover/z3",
       "description": "The Z3 Theorem Prover",
       "topics": [],
-      "stars": 13044,
-      "forks": 1744,
-      "pushedAt": "2026-12-04T02:48:27.000Z",
+      "stars": 13054,
+      "forks": 1746,
+      "pushedAt": "2026-12-05T06:42:58.000Z",
       "license": null,
       "category": "proofs",
       "sourceQuery": "repo:z3prover/z3",
-      "fetchedAt": "2026-12-04T04:08:02.917Z",
+      "fetchedAt": "2026-12-05T11:47:17.113Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "repo:z3prover/z3"
       ],
-      "score": 30.58,
-      "reason": "Formal proof references resource; 13044 GitHub stars."
+      "score": 30.57,
+      "reason": "Formal proof references resource; 13054 GitHub stars."
     },
     {
       "id": 129571436,
@@ -324,20 +324,20 @@
         "lean",
         "lean4"
       ],
-      "stars": 10637,
-      "forks": 1171,
-      "pushedAt": "2026-12-03T23:37:32.000Z",
+      "stars": 10661,
+      "forks": 1177,
+      "pushedAt": "2026-12-05T10:00:21.000Z",
       "license": "Apache-2.0",
       "category": "proofs",
       "sourceQuery": "repo:leanprover/lean4",
-      "fetchedAt": "2026-12-04T04:08:00.486Z",
+      "fetchedAt": "2026-12-05T11:47:14.748Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "repo:leanprover/lean4"
       ],
-      "score": 30.13,
-      "reason": "Formal proof references resource; 10637 GitHub stars."
+      "score": 30.14,
+      "reason": "Formal proof references resource; 10661 GitHub stars."
     },
     {
       "id": 365697493,
@@ -347,20 +347,20 @@
       "topics": [
         "lean4"
       ],
-      "stars": 4748,
-      "forks": 2002,
-      "pushedAt": "2026-12-04T03:33:28.000Z",
+      "stars": 4756,
+      "forks": 2014,
+      "pushedAt": "2026-12-05T11:06:35.000Z",
       "license": "Apache-2.0",
       "category": "proofs",
       "sourceQuery": "repo:leanprover-community/mathlib4",
-      "fetchedAt": "2026-12-04T04:07:58.008Z",
+      "fetchedAt": "2026-12-05T11:47:12.416Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "repo:leanprover-community/mathlib4"
       ],
-      "score": 28.38,
-      "reason": "Formal proof references resource; 4748 GitHub stars."
+      "score": 28.39,
+      "reason": "Formal proof references resource; 4756 GitHub stars."
     },
     {
       "id": 787574978,
@@ -372,20 +372,20 @@
         "physics",
         "theorem-proving"
       ],
-      "stars": 920,
-      "forks": 265,
-      "pushedAt": "2026-12-03T06:47:22.000Z",
+      "stars": 928,
+      "forks": 267,
+      "pushedAt": "2026-12-05T06:01:05.000Z",
       "license": "Apache-2.0",
       "category": "proofs",
       "sourceQuery": "topic:theorem-proving",
-      "fetchedAt": "2026-12-04T04:07:55.594Z",
+      "fetchedAt": "2026-12-05T11:47:10.055Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:theorem-proving"
       ],
-      "score": 24.8,
-      "reason": "Formal proof references resource; 920 GitHub stars."
+      "score": 24.83,
+      "reason": "Formal proof references resource; 928 GitHub stars."
     },
     {
       "id": 123055424,
@@ -414,20 +414,20 @@
         "symbolic-computation",
         "symbolic-numerics"
       ],
-      "stars": 1704,
+      "stars": 1706,
       "forks": 281,
-      "pushedAt": "2026-12-04T03:08:22.000Z",
+      "pushedAt": "2026-12-05T09:46:43.000Z",
       "license": null,
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
       "score": 86.16,
-      "reason": "Symbolic computation resource; 1704 GitHub stars."
+      "reason": "Symbolic computation resource; 1706 GitHub stars."
     },
     {
       "id": 587768462,
@@ -450,20 +450,20 @@
         "symbolic-computation",
         "symbolic-manipulation"
       ],
-      "stars": 1017,
+      "stars": 1018,
       "forks": 54,
-      "pushedAt": "2026-12-02T14:09:08.000Z",
+      "pushedAt": "2026-12-05T11:44:17.000Z",
       "license": null,
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 85,
-      "reason": "Symbolic computation resource; 1017 GitHub stars."
+      "score": 85.04,
+      "reason": "Symbolic computation resource; 1018 GitHub stars."
     },
     {
       "id": 54584318,
@@ -491,13 +491,13 @@
       "license": "MIT",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 81.4,
+      "score": 81.39,
       "reason": "Symbolic computation resource; 1001 GitHub stars."
     },
     {
@@ -525,7 +525,7 @@
       "license": "Apache-2.0",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
@@ -550,14 +550,14 @@
       "license": null,
       "category": "symbolic",
       "sourceQuery": "repo:symengine/symengine",
-      "fetchedAt": "2026-12-04T04:08:10.336Z",
+      "fetchedAt": "2026-12-05T11:47:24.589Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra",
         "repo:symengine/symengine"
       ],
-      "score": 55.77,
+      "score": 55.73,
       "reason": "Symbolic computation resource; 1430 GitHub stars."
     },
     {
@@ -577,17 +577,17 @@
       ],
       "stars": 1029,
       "forks": 197,
-      "pushedAt": "2026-12-03T17:15:19.000Z",
+      "pushedAt": "2026-12-05T11:41:23.000Z",
       "license": "GPL-2.0",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 55.05,
+      "score": 55.06,
       "reason": "Symbolic computation resource; 1029 GitHub stars."
     },
     {
@@ -616,20 +616,20 @@
         "symbolic-manipulation",
         "symbolic-math"
       ],
-      "stars": 832,
+      "stars": 831,
       "forks": 79,
-      "pushedAt": "2026-12-04T03:31:44.000Z",
+      "pushedAt": "2026-12-04T21:07:07.000Z",
       "license": "MIT",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 54.6,
-      "reason": "Symbolic computation resource; 832 GitHub stars."
+      "score": 54.58,
+      "reason": "Symbolic computation resource; 831 GitHub stars."
     },
     {
       "id": 209796079,
@@ -646,20 +646,20 @@
         "mathematics",
         "maths"
       ],
-      "stars": 539,
+      "stars": 540,
       "forks": 190,
-      "pushedAt": "2026-12-03T18:45:17.000Z",
+      "pushedAt": "2026-12-04T16:51:42.000Z",
       "license": null,
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 53.65,
-      "reason": "Symbolic computation resource; 539 GitHub stars."
+      "score": 53.64,
+      "reason": "Symbolic computation resource; 540 GitHub stars."
     },
     {
       "id": 101519786,
@@ -693,13 +693,13 @@
       "license": "AGPL-3.0",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 53.08,
+      "score": 53.05,
       "reason": "Symbolic computation resource; 521 GitHub stars."
     },
     {
@@ -729,7 +729,7 @@
       "license": "GPL-3.0",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
@@ -766,13 +766,13 @@
       "license": "Apache-2.0",
       "category": "symbolic",
       "sourceQuery": "topic:computer-algebra",
-      "fetchedAt": "2026-12-04T04:08:05.597Z",
+      "fetchedAt": "2026-12-05T11:47:19.829Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra"
       ],
-      "score": 47.06,
+      "score": 47.05,
       "reason": "Symbolic computation resource; 545 GitHub stars."
     },
     {
@@ -787,21 +787,21 @@
         "python",
         "science"
       ],
-      "stars": 15162,
-      "forks": 5804,
-      "pushedAt": "2026-12-03T17:17:17.000Z",
+      "stars": 15164,
+      "forks": 5811,
+      "pushedAt": "2026-12-05T08:30:29.000Z",
       "license": null,
       "category": "symbolic",
       "sourceQuery": "repo:sympy/sympy",
-      "fetchedAt": "2026-12-04T04:08:07.982Z",
+      "fetchedAt": "2026-12-05T11:47:22.253Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-algebra",
         "repo:sympy/sympy"
       ],
-      "score": 30.89,
-      "reason": "Symbolic computation resource; 15162 GitHub stars."
+      "score": 30.9,
+      "reason": "Symbolic computation resource; 15164 GitHub stars."
     }
   ]
 }
