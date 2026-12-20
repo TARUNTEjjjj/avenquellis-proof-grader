@@ -87,6 +87,16 @@ try {
   services.push(dishonest);const falseUrl=(await listen(dishonest))+'/evaluate';
   call=await invoke('review',input,{NOETHER_GRADER_URL:falseUrl});assert.equal(call.value.suggestedScore,null);assert.equal(call.value.score,null);
   const privateText='SYNTHETIC_PRIVATE_SERVICE_REPLY_SENTINEL';
+  const incomplete=httpServer((_req,res)=>{
+    const reply={questionId:input.question.id,answer:input.answer,reviews:[null,null]};
+    res.end(JSON.stringify(reply)+'\0'+privateText);
+  });
+  services.push(incomplete);
+  call=await invoke('review',input,{NOETHER_GRADER_URL:(await listen(incomplete))+'/evaluate'});
+  assert.equal(call.code,2);
+  assert.equal(call.stdout,'');
+  assert.match(call.stderr,/raw null byte/);
+  assert.ok(!call.stderr.includes(privateText));
   const truncated=httpServer((_req,res)=>res.end('{"answer":"'+privateText));services.push(truncated);
   call=await invoke('review',input,{NOETHER_GRADER_URL:(await listen(truncated))+'/evaluate'});
   assert.equal(call.code,2);assert.match(call.stderr,/Invalid JSON at byte/);assert.ok(!call.stderr.includes(privateText));

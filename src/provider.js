@@ -229,16 +229,26 @@ export function createWorkersAiEvaluator({config, reviewerIndex, reservedSlot}) 
   };
 }
 
-export function createHttpEvaluator({config,reviewerIndex,fetchImpl=globalThis.fetch}) {
+// The client's abort reason can contain private submission text. Never forward
+// it to the provider, structured review or response body.
+const cancelled = () => new EvaluatorError('cancelled','Evaluation was cancelled.');
+
+export function createHttpEvaluator({config,reviewerIndex,fetchImpl=globalThis.fetch,signal}) {
   if (![0,1].includes(reviewerIndex)) throw new TypeError('reviewerIndex must be 0 or 1.');
   return async ({question,submission}) => {
+    if (signal?.aborted) throw cancelled();
     const controller=new AbortController();
-    let timer;
+    let timer,abort,interruption;
     const deadline=new Promise((_,reject)=>{
-      timer=setTimeout(()=>{
+      const interrupt=error=>{
+        if (interruption) return;
+        interruption=error;
+        reject(error);
         controller.abort();
-        reject(new EvaluatorError('timeout','Evaluator exceeded the configured deadline.'));
-      },config.timeoutMs);
+      };
+      abort=()=>interrupt(cancelled());
+      signal?.addEventListener('abort',abort,{once:true});
+      timer=setTimeout(()=>interrupt(new EvaluatorError('timeout','Evaluator exceeded the configured deadline.')),config.timeoutMs);
     });
     try {
       // AbortSignal alone depends on transport cooperation. The explicit race
@@ -246,7 +256,7 @@ export function createHttpEvaluator({config,reviewerIndex,fetchImpl=globalThis.f
       const evaluation=(async()=>{
         const body={model:config.model,stream:false,messages:reviewerMessages(question,submission,reviewerIndex),response_format:{type:'json_schema',json_schema:{name:'proof_review',strict:true,schema:reviewSchema(question)}},[config.tokenParameter]:config.maxTokens};
         const response=await fetchImpl(config.endpoint,{method:'POST',redirect:'manual',signal:controller.signal,headers:{'Content-Type':'application/json',...(config.apiKey?{Authorization:`Bearer ${config.apiKey}`}:{})},body:JSON.stringify(body)});
-        if (controller.signal.aborted) {discardBody(response.body);throw new EvaluatorError('timeout','Evaluator exceeded the configured deadline.');}
+        if (interruption) {discardBody(response.body);throw interruption;}
         if (!response.ok) {discardBody(response.body);throw new EvaluatorError('provider_http_error',`Evaluator returned HTTP ${response.status}.`);}
         let payload; try {payload=JSON.parse(await boundedBody(response,controller.signal));} catch (error) {if(error instanceof EvaluatorError) throw error;throw new EvaluatorError('invalid_output','Evaluator returned malformed UTF-8 JSON.');}
         const choice=payload?.choices?.[0];
@@ -256,10 +266,10 @@ export function createHttpEvaluator({config,reviewerIndex,fetchImpl=globalThis.f
       })();
       return await Promise.race([evaluation,deadline]);
     } catch (error) {
-      if (controller.signal.aborted) throw new EvaluatorError('timeout','Evaluator exceeded the configured deadline.');
+      if (interruption) throw interruption;
       if (error instanceof EvaluatorError) throw error;
       throw new EvaluatorError('provider_failure','Evaluator failed or returned an invalid review.');
-    } finally {clearTimeout(timer);}
+    } finally {clearTimeout(timer);signal?.removeEventListener('abort',abort);}
   };
 }
 export function boundedInput({question,answer}) {
@@ -275,7 +285,8 @@ export function boundedInput({question,answer}) {
   if (encoder.encode(JSON.stringify({question:cleanQuestion,answer})).byteLength > MAX_INPUT_BYTES) throw new RangeError('Evaluation input exceeds 65KB.');
   return {question:cleanQuestion,answer};
 }
-export async function evaluateProof(input,{env={},fetchImpl=globalThis.fetch,reservation}={}) {
+export async function evaluateProof(input,{env={},fetchImpl=globalThis.fetch,reservation,signal}={}) {
+  if (signal?.aborted) throw cancelled();
   const prepared=boundedInput(input);
   const config=readEvaluatorConfig(env);
   // Workers AI reviewers start together or not at all, so a busy isolate never spends one paid call on an
@@ -286,9 +297,10 @@ export async function evaluateProof(input,{env={},fetchImpl=globalThis.fetch,res
     const result = await evaluatePreparedReview(prepared, {
       provider: config.provider, model: config.model,
       promptVersion: config.protocol === 'span-v2' ? SPAN_REVIEW_VERSION : PROMPT_VERSION,
-      makeReviewer: index => config.provider !== 'workers-ai' ? createHttpEvaluator({config, reviewerIndex: index, fetchImpl})
+      makeReviewer: index => config.provider !== 'workers-ai' ? createHttpEvaluator({config, reviewerIndex: index, fetchImpl, signal})
         : slots ? createWorkersAiEvaluator({config, reviewerIndex: index, reservedSlot: slots[index]}) : busyReviewer
     });
+    if (signal?.aborted) throw cancelled();
     result.provenance.protocol = config.protocol || 'chat-completions';
     return result;
   } finally {own?.release();}

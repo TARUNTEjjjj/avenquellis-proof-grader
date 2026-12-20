@@ -17,6 +17,15 @@ test('resource catalog API uses stored metadata and validates filters', async ()
     assert.equal(Object.hasOwn(data, 'sourceCache'), false);
     assert.equal(Object.hasOwn(data, 'token'), false);
     assert.equal(data.items[0].url.startsWith('https://github.com/'), true);
+    const tag = response.headers.get('etag');
+    assert.ok(tag);
+    const headers = {'If-None-Match': 'W/' + tag};
+    const unchanged = await fetch(base + '?limit=1', {headers});
+    assert.equal(unchanged.status, 304);
+    assert.equal(await unchanged.text(), '');
+    const other = await fetch(base + '?limit=2', {headers});
+    assert.equal(other.status, 200);
+    assert.equal((await other.json()).items.length, 2);
     for (const query of ['limit=0','limit=201','limit=1.5','category=missing','token=secret']) {
       response = await fetch(base + '?' + query);
       assert.equal(response.status, 400, query);

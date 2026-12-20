@@ -80,7 +80,7 @@ export function createRequestHandler({env={},publicDeployment=true,fetchImpl=glo
       if (path === '/review') return reply(finalizeReview(input));
       if (activeEvaluations >= 2) return reply({error:'Evaluator is busy. Try again later.'},429);
       activeEvaluations++;
-      try {return reply(await evaluateProof(input,{env,fetchImpl}));} finally {activeEvaluations--;}
+      try {return reply(await evaluateProof(input,{env,fetchImpl,signal:request.signal}));} finally {activeEvaluations--;}
     } catch (error) {
       const status=error.status || (error instanceof EvaluatorError && ['configuration','not_configured'].includes(error.code)?503:400);
       return reply({error:error.message,...(error.code?{code:error.code}:{})},status);

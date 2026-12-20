@@ -103,5 +103,7 @@ std::string request_reviews(std::string_view request) {
         if (http == 401 && unsent_token && *unsent_token && token != unsent_token) error.append(". ").append(pairing);
         throw std::runtime_error(error);
     }
+    // A raw NUL would terminate the JSON lexer before it checked the remaining bytes.
+    if (response.find('\0') != std::string::npos) throw std::runtime_error("Invalid JSON response: raw null byte.");
     return response;
 }

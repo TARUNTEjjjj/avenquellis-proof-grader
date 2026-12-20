@@ -103,6 +103,14 @@ for(const change of [
 ]) finalizes(change);
 
 // Verify native `diagnose` + `--pretty` DAG dependency telemetry on verified, incomplete, and human-reviewed requests
+for (const action of ['assess', 'diagnose']) {
+  const input = JSON.stringify({question:q, answer}) + '\0{"unexpected":"unread data"}';
+  const rejected = spawnSync(binary, [action], {input, encoding:'utf8'});
+  assert.equal(rejected.status, 2);
+  assert.equal(rejected.stdout, '');
+  assert.match(JSON.parse(rejected.stderr).error, /raw null byte/);
+  assert.doesNotMatch(rejected.stderr, /unread data/);
+}
 const fullGcd = invoke('diagnose', {question: q, answer});
 assert.equal(fullGcd.status, 'verified_certificate');
 assert.equal(fullGcd.certificateRecognized, true);

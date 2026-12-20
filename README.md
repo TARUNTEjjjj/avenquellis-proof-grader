@@ -264,3 +264,7 @@ Request bodies that the JSON reader rejects are cancelled without waiting for cl
 ## GitHub resource collection
 
 Explore the project-specific [resource catalog](resources/README.md): curated references, star-ranked discovery, dated source metadata, cached failure recovery and an optional read-only server API. The catalog snapshot is updated manually rather than by scheduled GitHub Actions; hosted sites still follow their existing deployment process.
+
+## Local capacity checks
+
+Run `node scripts/check-local-throughput.mjs` to verify 25,000 sequential assessments of the same example through the checked-in WebAssembly runtime. It reports local timings for certificate grading only. HTTP reviewers have separate deadlines and concurrency limits. A disconnected HTTP client now cancels pending reviewer fetches. The optional public metadata route supports conditional GETs and shares reads of a versioned snapshot. Student answers and reviews never enter this cache.

@@ -30,8 +30,9 @@ void write_stdout(std::string_view text) {
 }
 
 std::string build_diagnostic(std::string_view request_text) {
-    const Json req = Json::parse(request_text);
+    // Apply the grader's nesting and duplicate-key checks before inspecting optional reviews.
     const Json assessed = Json::parse(noether::grader::grade_json("assess", request_text, request_reviews));
+    const Json req = Json::parse(request_text);
     const std::string status = assessed.at("status").get<std::string>();
     const int max_marks = assessed.at("maxMarks").get<int>();
     const int lower_bound = assessed.contains("lowerBoundPoints") ? assessed.at("lowerBoundPoints").get<int>() : 0;
@@ -120,6 +121,9 @@ int main(int argc, char** argv) {
             text.append(buffer, static_cast<std::size_t>(input->gcount()));
         }
         if (input->bad()) throw std::runtime_error("Request read failed.");
+        // The JSON lexer treats a raw NUL as EOF. Require the complete byte stream
+        // to represent one request, while allowing escaped U+0000 in JSON strings.
+        if (text.find('\0') != std::string::npos) throw std::invalid_argument("Invalid JSON request: raw null byte.");
         const std::string out = (args[0] == "diagnose")
             ? build_diagnostic(text)
             : noether::grader::grade_json(args[0], text, request_reviews);

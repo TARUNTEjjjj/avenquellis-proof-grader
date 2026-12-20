@@ -9,13 +9,24 @@ import {createRequestHandler} from './service.js';
 export function createServer({env=process.env,fetchImpl=globalThis.fetch,publicDeployment=false}={}) {
   const handle=createRequestHandler({env,fetchImpl,publicDeployment});
   return http.createServer(async (req,res)=>{
+    const controller = new AbortController();
+    const cancel = () => { if (!res.writableFinished) controller.abort(); };
+    res.once('close', cancel);
+    req.once('aborted', cancel);
     try {
       if (await handleResources(req, res)) return;
-      const request=new Request(`http://localhost${req.url}`,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Readable.toWeb(req),duplex:'half'}:{})});
+      const request=new Request(`http://localhost${req.url}`,{method:req.method,headers:req.headers,signal:controller.signal,...(!['GET','HEAD'].includes(req.method)?{body:Readable.toWeb(req),duplex:'half'}:{})});
       const response=await handle(request);
+      if (res.destroyed) return;
       res.writeHead(response.status,Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
-    } catch {if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Request processing failed.'}));}
+    } catch {
+      if (res.destroyed) return;
+      if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Request processing failed.'}));
+    } finally {
+      req.removeListener('aborted', cancel);
+      res.removeListener('close', cancel);
+    }
   });
 }
 // Node loads the entry script by its real path and also finds it without the .js extension, while
